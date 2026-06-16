@@ -1,0 +1,30 @@
+@page
+@model ATCauaLealC.Pages.CalcularDescontoModel
+
+@{
+    ViewData["Title"] = "Calcular Desconto";
+}
+
+<h1>Calcular Desconto</h1>
+
+<form method="post">
+    <div>
+        <label asp-for="ValorEntrada"></label>
+        <input asp-for="ValorEntrada" type="number" step="0.01" min="0" />
+        <span asp-validation-for="ValorEntrada" class="text-danger"></span>
+    </div>
+
+    <button type="submit">Calcular</button>
+</form>
+
+@if (Model.ValorComDesconto.HasValue)
+{
+    <hr />
+
+    <p>Valor informado: @Model.ValorEntrada.ToString("C")</p>
+    <p>Valor com desconto: @Model.ValorComDesconto.Value.ToString("C")</p>
+}
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

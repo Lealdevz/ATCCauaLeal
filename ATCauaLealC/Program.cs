@@ -16,6 +16,7 @@ builder.Services.AddDbContext<ATCauaLealCContext>(options =>
 
 builder.Services.AddScoped<ReservaCalculationService>();
 builder.Services.AddScoped<LogService>();
+builder.Services.AddScoped<DiscountService>();
 
 builder.Services
     .AddDefaultIdentity<IdentityUser>(options =>
