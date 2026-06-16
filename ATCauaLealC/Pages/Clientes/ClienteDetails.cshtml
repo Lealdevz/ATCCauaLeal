@@ -1,0 +1,18 @@
+﻿@page "{id:int}"
+@model ATCauaLealC.Pages.Clientes.ClienteDetails
+
+<h1>Detalhes do Cliente</h1>
+
+@if (Model.Cliente is not null)
+{
+    <dl>
+        <dt>Id</dt>
+        <dd>@Model.Cliente.Id</dd>
+
+        <dt>Nome</dt>
+        <dd>@Model.Cliente.Nome</dd>
+
+        <dt>Email</dt>
+        <dd>@Model.Cliente.Email</dd>
+    </dl>
+}

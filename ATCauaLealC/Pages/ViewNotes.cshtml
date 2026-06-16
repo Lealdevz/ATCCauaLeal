@@ -1,0 +1,54 @@
+@page
+@model ATCauaLealC.Pages.ViewNotesModel
+
+@{
+    ViewData["Title"] = "Anotacoes";
+}
+
+<h1>Anotacoes</h1>
+
+<form method="post">
+    <div>
+        <label asp-for="NoteContent">Nova anotacao</label>
+        <textarea asp-for="NoteContent" rows="5"></textarea>
+        <span asp-validation-for="NoteContent" class="text-danger"></span>
+    </div>
+
+    <button type="submit">Salvar anotacao</button>
+</form>
+
+<hr />
+
+<h2>Arquivos</h2>
+
+@if (Model.Files.Count == 0)
+{
+    <p>Nenhuma anotacao cadastrada.</p>
+}
+else
+{
+    <ul>
+        @foreach (var file in Model.Files)
+        {
+            <li>
+                <a asp-page="/ViewNotes" asp-route-fileName="@file">@file</a>
+            </li>
+        }
+    </ul>
+}
+
+<h2>Conteudo</h2>
+
+@if (!string.IsNullOrWhiteSpace(Model.SelectedFile))
+{
+    <h3>@Model.SelectedFile</h3>
+    <pre>@Model.SelectedContent</pre>
+}
+else
+{
+    <p>Selecione uma anotacao para visualizar.</p>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

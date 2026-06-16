@@ -1,0 +1,56 @@
+@page
+@model ATCauaLealC.Pages.SimularReservaModel
+
+@{
+    ViewData["Title"] = "Simular Reserva";
+}
+
+<h1>Simular Reserva</h1>
+
+<form method="post">
+    <div>
+        <label asp-for="QuantidadeParticipantes"></label>
+        <input asp-for="QuantidadeParticipantes" type="number" min="1" />
+    </div>
+
+    <div>
+        <label asp-for="PrecoPacote"></label>
+        <input asp-for="PrecoPacote" type="number" step="0.01" min="0" />
+    </div>
+
+    <div>
+        <label asp-for="QuantidadeReservas"></label>
+        <input asp-for="QuantidadeReservas" type="number" min="0" />
+    </div>
+
+    <div>
+        <label asp-for="CapacidadeMaxima"></label>
+        <input asp-for="CapacidadeMaxima" type="number" min="1" />
+    </div>
+
+    <button type="submit">Simular</button>
+</form>
+
+@if (Model.ValorTotal.HasValue)
+{
+    <hr />
+
+    <p>Valor total: @Model.ValorTotal.Value.ToString("C")</p>
+}
+
+@if (!string.IsNullOrWhiteSpace(Model.AlertaCapacidade))
+{
+    <p>@Model.AlertaCapacidade</p>
+}
+
+@if (Model.Logs.Count > 0)
+{
+    <h2>Logs em memoria</h2>
+
+    <ul>
+        @foreach (var log in Model.Logs)
+        {
+            <li>@log</li>
+        }
+    </ul>
+}

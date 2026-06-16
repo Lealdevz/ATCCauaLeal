@@ -1,0 +1,26 @@
+﻿@page
+@model ATCauaLealC.Pages.Clientes.CreateCliente
+
+<h1>Cadastrar Cliente</h1>
+
+<form method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div>
+        <label asp-for="Cliente.Nome"></label>
+        <input asp-for="Cliente.Nome" />
+        <span asp-validation-for="Cliente.Nome" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label asp-for="Cliente.Email"></label>
+        <input asp-for="Cliente.Email" />
+        <span asp-validation-for="Cliente.Email" class="text-danger"></span>
+    </div>
+
+    <button type="submit">Cadastrar</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,8 @@
+﻿namespace ATCauaLealC.Models;
+
+public class PaisDestino
+{
+    public int Id { get; set; }
+    public string Nome { get; set; } = string.Empty;
+    public List<CidadeDestino> CidadesDestino { get; set; } = new();
+}
