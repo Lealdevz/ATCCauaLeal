@@ -6,6 +6,8 @@ Este projeto foi desenvolvido como avaliacao final da disciplina, utilizando ASP
 
 Ele funciona como um gerenciador para uma agência de turismo, onde é possível cadastrar clientes, montar pacotes turísticos, registrar destinos e controlar as reservas. Além do fluxo padrão, o projeto conta com sistema de autenticação, regras de negócio para limites de vagas (capacidade dos pacotes) e um módulo para leitura e escrita de arquivos de texto.
 
+Lembre de dar dotnet ef database update antes de rodar a primeira vez
+
 ## 2. Tecnologias Utilizadas
 
 - C#
