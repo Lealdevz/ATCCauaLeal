@@ -1,25 +1,58 @@
 ﻿@page
 @model ATCauaLealC.Pages.Clientes.CreateCliente
 
-<h1>Cadastrar Cliente</h1>
+<h1 class="mb-4">Cadastrar Cliente</h1>
 
 <form method="post">
     <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
-    <div>
-        <label asp-for="Cliente.Nome"></label>
-        <input asp-for="Cliente.Nome" />
+    <div class="mb-3">
+        <label asp-for="Cliente.Nome" class="form-label"></label>
+        <input asp-for="Cliente.Nome" class="form-control" />
         <span asp-validation-for="Cliente.Nome" class="text-danger"></span>
     </div>
 
-    <div>
-        <label asp-for="Cliente.Email"></label>
-        <input asp-for="Cliente.Email" />
+    <div class="mb-3">
+        <label asp-for="Cliente.Email" class="form-label"></label>
+        <input asp-for="Cliente.Email" class="form-control" />
         <span asp-validation-for="Cliente.Email" class="text-danger"></span>
     </div>
 
-    <button type="submit">Cadastrar</button>
+    <button type="submit" class="btn btn-primary">Cadastrar</button>
 </form>
+
+<hr class="my-4" />
+
+<h2 class="mb-3">Clientes cadastrados</h2>
+
+@if (Model.Clientes.Count == 0)
+{
+    <div class="alert alert-info">Nenhum cliente cadastrado.</div>
+}
+else
+{
+    <table class="table table-striped table-bordered align-middle">
+        <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Email</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var cliente in Model.Clientes)
+        {
+            <tr>
+                <td>@cliente.Nome</td>
+                <td>@cliente.Email</td>
+                <td>
+                    <a class="btn btn-sm btn-outline-primary" asp-page="/Clientes/ClienteDetails" asp-route-id="@cliente.Id">Detalhes</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

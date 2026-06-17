@@ -5,48 +5,48 @@
     ViewData["Title"] = "Anotacoes";
 }
 
-<h1>Anotacoes</h1>
+<h1 class="mb-4">Anotacoes</h1>
 
 <form method="post">
-    <div>
-        <label asp-for="NoteContent">Nova anotacao</label>
-        <textarea asp-for="NoteContent" rows="5"></textarea>
+    <div class="mb-3">
+        <label asp-for="NoteContent" class="form-label">Nova anotacao</label>
+        <textarea asp-for="NoteContent" class="form-control" rows="5"></textarea>
         <span asp-validation-for="NoteContent" class="text-danger"></span>
     </div>
 
-    <button type="submit">Salvar anotacao</button>
+    <button type="submit" class="btn btn-primary">Salvar anotacao</button>
 </form>
 
-<hr />
+<hr class="my-4" />
 
-<h2>Arquivos</h2>
+<h2 class="mb-3">Arquivos</h2>
 
 @if (Model.Files.Count == 0)
 {
-    <p>Nenhuma anotacao cadastrada.</p>
+    <div class="alert alert-info">Nenhuma anotacao cadastrada.</div>
 }
 else
 {
-    <ul>
+    <ul class="list-group mb-4">
         @foreach (var file in Model.Files)
         {
-            <li>
+            <li class="list-group-item">
                 <a asp-page="/ViewNotes" asp-route-fileName="@file">@file</a>
             </li>
         }
     </ul>
 }
 
-<h2>Conteudo</h2>
+<h2 class="mb-3">Conteudo</h2>
 
 @if (!string.IsNullOrWhiteSpace(Model.SelectedFile))
 {
-    <h3>@Model.SelectedFile</h3>
-    <pre>@Model.SelectedContent</pre>
+    <h3 class="h5">@Model.SelectedFile</h3>
+    <pre class="border rounded p-3 bg-light">@Model.SelectedContent</pre>
 }
 else
 {
-    <p>Selecione uma anotacao para visualizar.</p>
+    <div class="alert alert-secondary">Selecione uma anotacao para visualizar.</div>
 }
 
 @section Scripts {

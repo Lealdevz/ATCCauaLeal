@@ -2,6 +2,7 @@ using ATCauaLealC.Data;
 using ATCauaLealC.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.EntityFrameworkCore;
 
 namespace ATCauaLealC.Pages.Clientes;
 
@@ -14,22 +15,32 @@ public class CreateCliente : PageModel
         _context = context;
     }
 
-    [BindProperty] public Cliente Cliente { get; set; } = new();
+    [BindProperty]
+    public Cliente Cliente { get; set; } = new();
 
-    public void OnGet()
+    public IList<Cliente> Clientes { get; set; } = new List<Cliente>();
+
+    public async Task OnGetAsync()
     {
+        Clientes = await _context.Clientes
+            .Where(cliente => !cliente.IsDeleted)
+            .ToListAsync();
     }
 
     public async Task<IActionResult> OnPostAsync()
     {
         if (!ModelState.IsValid)
         {
+            Clientes = await _context.Clientes
+                .Where(cliente => !cliente.IsDeleted)
+                .ToListAsync();
+
             return Page();
         }
 
         _context.Clientes.Add(Cliente);
         await _context.SaveChangesAsync();
 
-        return RedirectToPage("/Index");
+        return RedirectToPage();
     }
 }
